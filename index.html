@@ -188,6 +188,13 @@ window.abyssGallery=(art,photos)=>{const wrap=document.createElement('div');wrap
  #abyss-custom-entry .cta{font-size:8px;letter-spacing:.35px}
 }
 </style>
+<style>
+/* Fine editorial divider between the worlds and personalized designs */
+#abyss-custom-entry{position:relative;max-width:1400px;padding-top:24px}
+#abyss-custom-entry::before{content:"";position:absolute;top:0;left:5%;right:5%;height:1px;background:#eae7e0;pointer-events:none}
+#abyss-custom-entry a,#abyss-custom-entry a:hover{max-width:684px;margin:0 auto}
+@media(max-width:540px){#abyss-custom-entry{padding-top:22px}#abyss-custom-entry::before{left:5%;right:5%}}
+</style>
 <main id="personalizados" hidden>
   <a class="custom-back" href="#">← VOLVER AL INICIO</a>
   <div class="custom-heading">
