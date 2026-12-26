@@ -332,7 +332,7 @@ function renderHomeSettings(){
  const d=homeDesign;
  if(!d)return;
  if(homeSection==='layout'){renderHomeLayout(host,d);return}
- if(homeSection==='hero'){homeFields(host,d.hero,[['visible','Mostrar banner','checkbox'],['title','Primera línea'],['italic','Segunda línea (cursiva)'],['subtitle','Subtítulo'],['button','Texto del botón']]);imagePicker(host,'URL de la imagen (vacío = actual)',d.hero,'image')}
+ if(homeSection==='hero'){homeFields(host,d.hero,[['visible','Mostrar banner','checkbox'],['title','Primera línea'],['italic','Segunda línea (cursiva)'],['subtitle','Subtítulo'],['button','Texto del botón']]);imagePicker(host,'URL de la imagen (vacío = sin imagen)',d.hero,'image')}
  if(homeSection==='collections'){
   homeFields(host,d,[['collectionsVisible','Mostrar bloque','checkbox'],['collectionsTitle','Título'],['collectionsSubtitle','Subtítulo']]);
   d.collections.forEach((c,i)=>{
