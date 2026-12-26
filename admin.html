@@ -7,6 +7,20 @@
 @media(max-width:360px){.workspace{padding-left:12px;padding-right:12px}.product-info{padding:9px}.card-actions .quick{width:30px}.badge{font-size:9px;padding:4px 5px}.module-card{padding:9px}.module-icon{width:29px;height:29px}.brand{gap:7px}.brand span{padding-left:7px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .page-link{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left;color:var(--ink);padding:17px 0}.page-link:last-child{border-bottom:0}.page-link strong,.page-link small{display:block}.page-link small{margin-top:4px}.page-link:hover strong{color:var(--gold-dark)}#pages-stage{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px;align-items:center;max-width:620px;margin:16px auto}#pages-stage>div:not(:empty){display:grid;place-items:center;aspect-ratio:1;background:var(--paper);overflow:hidden;border-radius:12px}#pages-stage img{width:100%;height:100%;object-fit:contain}.stage-side{opacity:.6}.page-preview-controls,.page-actions{display:flex;align-items:center;gap:6px}.page-preview-controls{justify-content:center;text-align:center}.page-preview-controls button,.page-actions button{min-width:40px;min-height:40px}.page-actions button{padding:6px 9px}#pages-picker{max-height:420px;overflow:auto}#pages-feedback:empty{display:none}@media(max-width:480px){#pages-selection .mini-row{flex-wrap:wrap}#pages-selection .page-actions{margin-left:auto}#pages-selection .mini-info{min-width:105px}}
+/* Editor de estructura de inicio */
+.home-layout-list{display:grid;gap:8px;margin:12px 0 18px}
+.layout-row{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#faf9f6;animation:cardIn .25s ease both}
+.layout-fixed{background:#eeebe2;margin:8px 0 14px}
+.layout-grip{width:24px;flex-shrink:0;text-align:center;color:var(--gold-dark);font-weight:600}
+.layout-info{flex:1;min-width:0}
+.layout-info strong,.layout-info small{display:block;overflow-wrap:anywhere}
+.layout-hidden .layout-info{opacity:.55}
+.layout-moves{display:flex;gap:5px;flex-shrink:0}
+.layout-moves button{min-width:35px;min-height:39px;padding:6px 9px}
+.layout-moves button:disabled{opacity:.25;cursor:default}
+.layout-toggle{display:flex;margin:0;padding:5px;flex-shrink:0;align-items:center}
+.layout-toggle input{width:22px;height:22px;margin:0}
+@media(max-width:480px){.layout-row{gap:6px;padding:10px 7px}.layout-grip{width:17px;font-size:12px}.layout-info strong{font-size:13px}.layout-info small{font-size:10px}.layout-moves button{min-width:32px;padding:5px 7px}.layout-toggle{padding:3px}}
 </style></head><body>
 <main>
 <header class="topbar"><a class="brand" href="#" aria-label="ABYSS Control" id="brand-home">ABYSS<span>CONTROL</span></a><div class="top-actions"><a class="store-link" href="./" target="_blank" rel="noopener">Ver tienda ↗</a><button id="logout" class="logout" hidden>Cerrar sesión</button></div></header>
@@ -26,7 +40,7 @@
   <div id="pages-hub">
     <div class="page-head"><h1>Páginas</h1></div>
     <div class="surface"><h2>Inicio</h2>
-      <button class="page-link" type="button" data-home-section="hero"><span><strong>Banner principal</strong><small>Imagen, textos y botón</small></span><span aria-hidden="true">→</span></button><button class="page-link" type="button" data-home-section="collections"><span><strong>ABYSS Collections</strong><small>Portadas, orden y visibilidad</small></span><span aria-hidden="true">→</span></button><button class="page-link" type="button" data-home-section="best"><span><strong>Best Sellers</strong><small>Productos, orden y vista previa</small></span><span aria-hidden="true">→</span></button><button class="page-link" type="button" data-home-section="categories"><span><strong>ABYSS 3D</strong><small>Título y visibilidad del catálogo</small></span><span aria-hidden="true">→</span></button><button class="page-link" type="button" data-home-section="custom"><span><strong>Personalización</strong><small>Textos y acceso al cuestionario</small></span><span aria-hidden="true">→</span></button><button class="page-link" type="button" data-home-section="appearance"><span><strong>Apariencia y animaciones</strong><small>Intensidad, acento y fondo</small></span><span aria-hidden="true">→</span></button>
+      <button class="page-link" type="button" data-home-section="layout"><span><strong>Estructura de inicio</strong><small>Reordenar y mostrar u ocultar bloques</small></span><span aria-hidden="true">→</span></button><button class="page-link" type="button" data-home-section="hero"><span><strong>Banner principal</strong><small>Imagen, textos y botón</small></span><span aria-hidden="true">→</span></button><button class="page-link" type="button" data-home-section="collections"><span><strong>ABYSS Collections</strong><small>Portadas, orden y visibilidad</small></span><span aria-hidden="true">→</span></button><button class="page-link" type="button" data-home-section="best"><span><strong>Best Sellers</strong><small>Productos, orden y vista previa</small></span><span aria-hidden="true">→</span></button><button class="page-link" type="button" data-home-section="categories"><span><strong>ABYSS 3D</strong><small>Título y visibilidad del catálogo</small></span><span aria-hidden="true">→</span></button><button class="page-link" type="button" data-home-section="custom"><span><strong>Personalización</strong><small>Textos y acceso al cuestionario</small></span><span aria-hidden="true">→</span></button><button class="page-link" type="button" data-home-section="appearance"><span><strong>Apariencia y animaciones</strong><small>Intensidad, acento y fondo</small></span><span aria-hidden="true">→</span></button>
     </div>
     <div class="surface"><h2>Catálogos y campañas</h2>
       <button class="page-link" type="button" data-go="categories"><span><strong>ABYSS 3D</strong><small>Editar el carrusel de categorías</small></span><span aria-hidden="true">→</span></button>
@@ -73,12 +87,18 @@
 <section id="featured" hidden><div class="page-head"><div><p class="eyebrow">ESCAPARATE</p><h1>Best Sellers</h1><p>Selecciona las piezas de Best Sellers.</p></div></div><div id="featured-list" class="surface"></div></section>
 </div></div></main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>window.abyssHomeDefaults=(saved,cols)=>{
- const defaults={hero:{title:'Donde las ideas',italic:'toman forma.',subtitle:'De la imaginación a lo tangible.',button:'Descubre las colecciones de ABYSS',image:'',visible:true},collectionsTitle:'ABYSS Collections',collectionsSubtitle:'Diseño con esencia.',collectionsVisible:true,bestTitle:'BEST SELLERS',bestSubtitle:'Vuestros favoritos, diseñados para quedarse.',bestVisible:true,categoriesTitle:'ABYSS 3D',categoriesSubtitle:'Pequeñas ideas. Infinitas posibilidades.',categoriesVisible:true,customTitle:'ABYSS Personalizados',customTag:'Tu idea, hecha realidad.',customText:'Diseñamos piezas a medida para ti. Cuéntanos qué tienes en mente.',customButton:'CREAR MI PRODUCTO',customVisible:true,motion:'premium',accent:'#8e795a',background:'#faf9f6'};
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>window.abyssSectionOrder=(saved)=>{
+ const defaults=['collections','best','categories','christmas','essence','custom'];
+ const known=new Set(defaults);
+ const valid=Array.isArray(saved)?saved.filter(key=>typeof key==='string'&&known.has(key)):[];
+ return [...new Set([...valid,...defaults])];
+};
+window.abyssHomeDefaults=(saved,cols)=>{
+ const defaults={hero:{title:'Donde las ideas',italic:'toman forma.',subtitle:'De la imaginación a lo tangible.',button:'Descubre las colecciones de ABYSS',image:'',visible:true},collectionsTitle:'ABYSS Collections',collectionsSubtitle:'Diseño con esencia.',collectionsVisible:true,bestTitle:'BEST SELLERS',bestSubtitle:'Vuestros favoritos, diseñados para quedarse.',bestVisible:true,categoriesTitle:'ABYSS 3D',categoriesSubtitle:'Pequeñas ideas. Infinitas posibilidades.',categoriesVisible:true,customTitle:'ABYSS Personalizados',customTag:'Tu idea, hecha realidad.',customText:'Diseñamos piezas a medida para ti. Cuéntanos qué tienes en mente.',customButton:'CREAR MI PRODUCTO',customVisible:true,christmasVisible:true,essenceVisible:true,motion:'premium',accent:'#8e795a',background:'#faf9f6'};
  const priority=c=>({ocean:0,terra:1,flow:2})[String(c.name).toLowerCase()]??3;const sorted=[...cols].sort((a,b)=>priority(a)-priority(b)||(a.sort_order??0)-(b.sort_order??0)||a.name.localeCompare(b.name));
  const cfg=Array.isArray(saved?.collections)?saved.collections:[];
  const ordered=[...cfg.map(x=>sorted.find(c=>String(c.id)===String(x.id))).filter(Boolean),...sorted.filter(c=>!cfg.some(x=>String(x.id)===String(c.id)))];
- return {...defaults,...(saved||{}),hero:{...defaults.hero,...saved?.hero},collections:ordered.map((c,i)=>({id:c.id,name:c.name,description:c.name.toLowerCase()==='ocean'?'La esencia del océano.':'Una nueva colección ABYSS.',image:'',visible:i<2,coming:c.name.toLowerCase()!=='ocean',...cfg.find(x=>String(x.id)===String(c.id))}))};
+ return {...defaults,...(saved||{}),sectionOrder:window.abyssSectionOrder(saved?.sectionOrder),hero:{...defaults.hero,...saved?.hero},collections:ordered.map((c,i)=>({id:c.id,name:c.name,description:c.name.toLowerCase()==='ocean'?'La esencia del océano.':'Una nueva colección ABYSS.',image:'',visible:i<2,coming:c.name.toLowerCase()!=='ocean',...cfg.find(x=>String(x.id)===String(c.id))}))};
 };
 </script><script>
 
@@ -257,10 +277,61 @@ function imagePicker(host,label,obj,key){
  for(const p of products){for(const [i,photo] of (imageMap.get(String(p.id))||[]).entries())select.add(new Option(p.name+' · foto '+(i+1),photo.image_url))}
  select.onchange=()=>{if(select.value){obj[key]=select.value;homeDirty=true;renderHomeSettings()}};host.append(select)
 }
+const layoutSections={
+ collections:['ABYSS Collections','collectionsVisible'],
+ best:['Best Sellers','bestVisible'],
+ categories:['ABYSS 3D','categoriesVisible'],
+ christmas:['Navidad 2026','christmasVisible'],
+ essence:['Nuestra esencia','essenceVisible'],
+ custom:['ABYSS Personalizados','customVisible']
+};
+function renderHomeLayout(host, design){
+ const fixed=el('div','layout-row layout-fixed');
+ const fixedInfo=el('div','layout-info');
+ fixedInfo.append(el('strong','','Banner principal'),el('small','muted','Posición fija · cabecera'));
+ fixed.append(el('span','layout-grip','▣'),fixedInfo,el('span','muted','Fijo'));
+ host.append(fixed);
+ const container=el('div','home-layout-list');
+ design.sectionOrder=window.abyssSectionOrder(design.sectionOrder);
+ design.sectionOrder.forEach((key,i)=>{
+   const [label,visibility]=layoutSections[key];
+   const row=el('div','layout-row');
+   row.classList.toggle('layout-hidden',design[visibility]===false);
+   const info=el('div','layout-info');
+   info.append(el('strong','',label),el('small','muted',design[visibility]===false?'Oculto':key==='christmas'?'Visible si la campaña está activa':'Visible'));
+   const controls=el('div','layout-moves');
+   function move(delta){
+     const target=i+delta;
+     if(target<0||target>=design.sectionOrder.length)return;
+     [design.sectionOrder[i],design.sectionOrder[target]]=[design.sectionOrder[target],design.sectionOrder[i]];
+     homeDirty=true;
+     renderHomeSettings();
+   }
+   const up=button('↑','secondary',()=>move(-1),'Subir '+label);
+   const down=button('↓','secondary',()=>move(1),'Bajar '+label);
+   up.disabled=i===0;down.disabled=i===design.sectionOrder.length-1;
+   controls.append(up,down);
+   const toggle=el('label','layout-toggle');
+   const checkbox=document.createElement('input');
+   checkbox.type='checkbox';checkbox.checked=design[visibility]!==false;
+   checkbox.setAttribute('aria-label','Mostrar '+label);
+   checkbox.onchange=()=>{design[visibility]=checkbox.checked;homeDirty=true;renderHomeSettings()};
+   toggle.append(checkbox);
+   row.append(el('span','layout-grip',String(i+1)),info,toggle,controls);
+   container.append(row);
+ });
+ host.append(container);
+ const reset=button('Restablecer orden','secondary',()=>{
+   design.sectionOrder=window.abyssSectionOrder(null);
+   homeDirty=true;renderHomeSettings();
+ });
+ host.append(reset);
+}
 function renderHomeSettings(){
  const host=$('home-settings-fields');host.replaceChildren();
  const d=homeDesign;
  if(!d)return;
+ if(homeSection==='layout'){renderHomeLayout(host,d);return}
  if(homeSection==='hero'){homeFields(host,d.hero,[['visible','Mostrar banner','checkbox'],['title','Primera línea'],['italic','Segunda línea (cursiva)'],['subtitle','Subtítulo'],['button','Texto del botón']]);imagePicker(host,'URL de la imagen (vacío = actual)',d.hero,'image')}
  if(homeSection==='collections'){
   homeFields(host,d,[['collectionsVisible','Mostrar bloque','checkbox'],['collectionsTitle','Título'],['collectionsSubtitle','Subtítulo']]);
@@ -273,12 +344,12 @@ function renderHomeSettings(){
  if(homeSection==='custom')homeFields(host,d,[['customVisible','Mostrar personalización','checkbox'],['customTitle','Título'],['customTag','Frase'],['customText','Descripción'],['customButton','Texto del botón']]);
  if(homeSection==='appearance'){const l=el('label','','Intensidad de animaciones'),sel=document.createElement('select');[['premium','Premium'],['soft','Suave'],['off','Sin animaciones']].forEach(([v,t])=>sel.add(new Option(t,v)));sel.value=d.motion;sel.onchange=()=>{d.motion=sel.value;homeDirty=true};l.append(sel);host.append(l);homeFields(host,d,[['accent','Color de acento','color'],['background','Fondo de la tienda','color']])}
 }
-const homeLabels={hero:'Banner principal',collections:'ABYSS Collections',best:'Best Sellers',categories:'ABYSS 3D',custom:'Personalización',appearance:'Apariencia y animaciones'};
+const homeLabels={layout:'Estructura de inicio',hero:'Banner principal',collections:'ABYSS Collections',best:'Best Sellers',categories:'ABYSS 3D',custom:'Personalización',appearance:'Apariencia y animaciones'};
 async function openHomeSection(section){
  if(homeDirty&&!confirm('¿Descartar los cambios sin guardar?'))return;
  const request=++homeRead;homeSection=section;homeDirty=false;
  $('pages-hub').hidden=true;$('pages-detail').hidden=false;$('pages-controls').hidden=true;$('pages-retry').hidden=true;
- $('pages-title').textContent=homeLabels[section];$('pages-description').textContent=section==='best'?'Selecciona y ordena los productos. Los cambios de selección y orden se guardan al momento.':'Edita el contenido de la portada y guarda los cambios.';
+ $('pages-title').textContent=homeLabels[section];$('pages-description').textContent=section==='best'?'Selecciona y ordena los productos. Los cambios de selección y orden se guardan al momento.':section==='layout'?'Ordena los bloques con las flechas y activa o desactiva su visibilidad. Pulsa Guardar cambios para publicar la nueva distribución.':'Edita el contenido de la portada y guarda los cambios.';
  $('pages-feedback').textContent='Cargando…';
  try{
   await load();
