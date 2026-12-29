@@ -36,7 +36,7 @@ header #menu{justify-self:start;font-size:25px}header .logo{justify-self:center;
 #home-collections>.section-cta{display:none}
 #best-grid,#grid3d,#oceangrid,#christmasgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(15px,2.4vw,30px)}
 #best-grid .catalog-card,#grid3d .catalog-card,#oceangrid .catalog-card,#christmasgrid .catalog-card{display:block;min-width:0;background:none;border:0;padding:0;text-align:left}
-#best-grid .catalog-art,#grid3d .catalog-art,#oceangrid .catalog-art,#christmasgrid .catalog-art{aspect-ratio:4/5;background:#eeeae2;overflow:hidden;border:0;margin:0 0 12px}
+#best-grid .catalog-art,#grid3d .catalog-art,#oceangrid .catalog-art,#christmasgrid .catalog-art{aspect-ratio:1/1;background:#eeeae2;overflow:hidden;border:0;margin:0 0 12px}
 .catalog-art img{object-fit:contain;transition:transform .75s var(--premium-ease)}
 .catalog-card h2{font-size:clamp(16px,2vw,22px);margin:5px 0 6px;line-height:1.2}.catalog-card small{font:10px Arial;text-transform:none;color:var(--muted);letter-spacing:.045em}.catalog-card p{font:13px Arial;color:var(--ink);margin:5px 0 10px}.catalog-card .cta{font-size:9px}
 .catalog-card:hover img{transform:scale(1.03)}.photo-count-label{font-size:9px}
@@ -67,5 +67,37 @@ header #menu{justify-self:start;font-size:25px}header .logo{justify-self:center;
 @media(max-width:750px){#best-grid,#grid3d,#oceangrid,#christmasgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.footer-benefits{grid-template-columns:repeat(2,minmax(0,1fr))}#catalog-filter-options{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){header{min-height:61px;padding:10px 15px}.header-actions{gap:1px}#nav{top:61px}.header-actions button{min-width:30px;padding:4px}#home .hero{min-height:560px;padding:18px}#home .hero:not(:has(.hero-art:not([hidden]))){min-height:370px}#home .hero-copy{padding:24px 20px;width:min(100%,400px)}#home .hero h1{font-size:45px}.hero-button{font-size:10px}#home-collections .collection-visual,#gridcollections .collection-visual{aspect-ratio:4/5}.premium-section,.essence{padding:46px 18px}#home-best .section-head>.cta{position:static;display:inline-block;margin-top:8px}#abyss-custom-entry>a{grid-template-columns:1fr}#abyss-custom-entry .custom-art{min-height:210px;height:210px}#abyss-custom-entry .custom-entry-copy{padding:25px}.essence-symbols{gap:16px}.essence-symbols small{font-size:10px}.process-art{aspect-ratio:1}.footer-benefits{gap:24px 16px}.footer-benefits strong{font-size:19px}.footer-links{gap:20px}.footer-main{padding-bottom:75px}#product3d .p3add{position:sticky;bottom:10px;z-index:4;box-shadow:0 6px 20px #31241520}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:0s!important;transition-duration:0s!important}}
-.product-related{grid-column:1/-1;padding-top:35px;border-top:1px solid var(--line);margin-top:24px}.product-related>h2{font-size:clamp(29px,4vw,40px);margin-bottom:20px}.product-related .catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product-related .catalog-card{display:block}.product-related .catalog-art{aspect-ratio:4/5}.product-related .catalog-card h2{font-size:18px}.product-related .catalog-card p{font-size:13px}.footer-main details{max-width:760px;margin:20px auto;color:#d0c6b7;font:13px/1.6 Arial}.footer-main details summary{cursor:pointer;color:#f8f5ef}.footer-main details p{margin:12px 0}.footer-main details[open]{padding-bottom:10px}@media(max-width:750px){.product-related .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.product-related{grid-column:1/-1;padding-top:35px;border-top:1px solid var(--line);margin-top:24px}.product-related>h2{font-size:clamp(29px,4vw,40px);margin-bottom:20px}.product-related .catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product-related .catalog-card{display:block}.product-related .catalog-art{aspect-ratio:1/1}.product-related .catalog-card h2{font-size:18px}.product-related .catalog-card p{font-size:13px}.footer-main details{max-width:760px;margin:20px auto;color:#d0c6b7;font:13px/1.6 Arial}.footer-main details summary{cursor:pointer;color:#f8f5ef}.footer-main details p{margin:12px 0}.footer-main details[open]{padding-bottom:10px}@media(max-width:750px){.product-related .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #home-collections .collection-visual img{scale:1.04;translate:0 var(--abyss-parallax,0px)}html[data-motion=off] #home-collections .collection-visual img{scale:1;translate:0}html[data-motion=off] .hero-art{animation:none!important}
+
+/* Fotos de catálogo cuadradas, también en móvil y dentro de cada ficha. */
+#best-grid .catalog-art,#grid3d .catalog-art,#oceangrid .catalog-art,#christmasgrid .catalog-art,.product-related .catalog-art,#p3body .p3gallery .catalog-art{aspect-ratio:1/1;height:auto;max-height:none;box-sizing:border-box}
+#best-grid .catalog-art img,#grid3d .catalog-art img,#oceangrid .catalog-art img,#christmasgrid .catalog-art img,.product-related .catalog-art img,#p3body .p3gallery .catalog-art img{width:100%;height:100%;object-fit:contain;object-position:center}
+
+/* Edición navideña — figura escultórica, iluminación y nieve discreta */
+#home .xmas{position:relative;max-width:1180px;margin:10px auto 24px;padding:0;width:calc(100% - 40px);box-sizing:border-box;border:1px solid #e3d8c6;background:radial-gradient(ellipse at 18% 55%,#e6e1d1 0%,transparent 55%),linear-gradient(115deg,#f3efe4,#fcf8f0);overflow:hidden}
+#home .xmas-link{display:grid;grid-template-columns: minmax(0,.8fr) minmax(0,1.35fr);gap:clamp(12px,3vw,40px);align-items:center;text-align:left;padding:clamp(24px,4vw,48px)}
+#home .xmas-link:hover .season-tree{transform:translateY(-3px)}
+.season-art{display:grid;place-items:center;min-width:0}
+.season-tree{width:min(100%,210px);height:auto;overflow:visible;transition:transform .65s ease}
+#home .xmas h2{margin:8px 0 0;font-size:clamp(37px,5vw,66px);line-height:1.1;color:#8e3039;animation:seasonReveal .9s ease both}
+#home .xmas h2 i{color:#28563e}
+#home .xmas .cta{display:inline-block;margin-top:18px}
+.season-tree .tree-sway{transform-origin:110px 180px;animation:seasonSway 6s ease-in-out infinite}
+.season-tree .tree-star{transform-origin:110px 22px;animation:seasonStar 3.8s ease-in-out infinite}
+.season-tree .tree-light,.season-tree .tree-glint{animation:seasonGlow 3s var(--delay,0s) ease-in-out infinite}
+@keyframes seasonSway{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.3deg)}}
+@keyframes seasonStar{0%,100%{transform:scale(.94);opacity:.85}50%{transform:scale(1.09);opacity:1;filter:drop-shadow(0 0 4px #b3915390)}}
+@keyframes seasonGlow{0%,100%{opacity:.42}50%{opacity:1}}
+@keyframes seasonReveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.season-page-title{display:flex;align-items:center;justify-content:center;gap:clamp(15px,3vw,45px);padding:18px 0 5px}
+.season-page-title .season-tree{width:clamp(85px,15vw,155px)}
+.season-page-title h1{margin:6px 0}
+.season-page-title p{margin:9px 0}
+#abyss-season-snow{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden;contain:strict}
+#abyss-season-snow .snowflake{position:absolute;left:var(--x);top:-24px;width:var(--size);height:var(--size);border-radius:50%;background:#fffaf0;box-shadow:0 0 1px 1px #b8ac9470;opacity:.65;animation:seasonFall var(--fall) var(--delay) linear infinite;will-change:transform}
+#abyss-season-snow .snow-star{font-family:Georgia,serif;font-size:var(--size);line-height:1;color:#fbf9f4;background:none;box-shadow:none;text-shadow:0 0 2px #8f8067;opacity:.68}
+@keyframes seasonFall{0%{transform:translate3d(0,-24px,0) rotate(0)}50%{transform:translate3d(var(--drift),50dvh,0) rotate(135deg)}100%{transform:translate3d(0,calc(100dvh + 36px),0) rotate(270deg)}}
+@media(max-width:600px){#home .xmas{width:calc(100% - 36px);margin:8px auto 16px}#home .xmas-link{grid-template-columns:1fr;text-align:center;padding:19px 16px 27px;gap:6px}#home .xmas .season-tree{width:125px}#home .xmas small{letter-spacing:2px;font-size:9px}#home .xmas h2{font-size:clamp(36px,9vw,48px)}.season-page-title{flex-direction:column;gap:0;padding:0}.season-page-title .season-tree{width:95px}.season-page-title h1{margin-top:5px}}
+html[data-motion=off] .season-tree *,html[data-motion=off] #home .xmas h2{animation:none!important}
+@media(prefers-reduced-motion:reduce){.season-tree *,#home .xmas h2{animation:none!important}#abyss-season-snow{display:none!important}}
